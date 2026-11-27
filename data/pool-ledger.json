@@ -1,0 +1,207 @@
+{
+  "sets": {
+    "筐池": [
+      {
+        "id": "lot-42",
+        "facts": {
+          "type": "bulk",
+          "grade": "FR-2",
+          "depositCents": 1500,
+          "customerTerms": "swap-A"
+        }
+      },
+      {
+        "id": "lot-88",
+        "facts": {
+          "type": "bulk",
+          "grade": "FR-2",
+          "depositCents": 1900,
+          "customerTerms": "own-lot"
+        }
+      },
+      {
+        "id": "RF-301",
+        "facts": {
+          "type": "serial",
+          "grade": "XL",
+          "depositCents": 2700,
+          "customerTerms": "serial-only"
+        }
+      },
+      {
+        "id": "RF-302",
+        "facts": {
+          "type": "serial",
+          "grade": "XL",
+          "depositCents": 2700,
+          "customerTerms": "serial-only"
+        }
+      }
+    ],
+    "借用台账": [
+      {
+        "id": "B-F23",
+        "facts": {
+          "borrower": "orchard-lan",
+          "payer": "packing-lan",
+          "pool": "lot-42",
+          "requested": 42,
+          "paidCents": 63000,
+          "returnAgents": [
+            "yard-8"
+          ]
+        }
+      },
+      {
+        "id": "B-L18",
+        "facts": {
+          "borrower": "orchard-chen",
+          "payer": "packing-chen",
+          "pool": "lot-42",
+          "requested": 30,
+          "paidCents": 45000,
+          "returnAgents": [
+            "yard-5",
+            "yard-8"
+          ]
+        }
+      },
+      {
+        "id": "B-S08",
+        "facts": {
+          "borrower": "fruit-store",
+          "payer": "hub-east",
+          "pool": "RF-301",
+          "requested": 1,
+          "paidCents": 2700,
+          "returnAgents": [
+            "yard-8"
+          ]
+        }
+      }
+    ],
+    "运输交接": [
+      {
+        "id": "HA",
+        "facts": {
+          "container": "cage-72",
+          "from": "packing-lan",
+          "to": "carrier-d",
+          "bundle": {
+            "lot-42": 42
+          },
+          "fromConfirmed": 42,
+          "toConfirmed": 40,
+          "at": "2027-02-04T03:00:00Z",
+          "borrowRefs": [
+            "B-F23"
+          ]
+        }
+      },
+      {
+        "id": "HB",
+        "facts": {
+          "container": "cage-72",
+          "from": "carrier-d",
+          "to": "hub-east",
+          "bundle": {
+            "lot-42": 53,
+            "RF-301": 1
+          },
+          "fromConfirmed": 54,
+          "toConfirmed": null,
+          "at": "2027-02-04T05:05:00Z",
+          "borrowRefs": [
+            "B-F23",
+            "B-L18",
+            "B-S08"
+          ]
+        }
+      },
+      {
+        "id": "HC",
+        "facts": {
+          "container": "cage-72",
+          "from": "hub-east",
+          "to": "yard-8",
+          "bundle": {
+            "lot-42": 30,
+            "RF-301": 1
+          },
+          "fromConfirmed": 31,
+          "toConfirmed": 31,
+          "at": "2027-02-04T06:00:00Z",
+          "borrowRefs": [
+            "B-F23",
+            "B-L18",
+            "B-S08"
+          ]
+        }
+      }
+    ],
+    "回收": [
+      {
+        "id": "RA",
+        "facts": {
+          "pool": "lot-42",
+          "borrowRef": "B-F23",
+          "yard": "yard-8",
+          "container": "cage-72",
+          "quantity": 30,
+          "accepted": 24,
+          "needsCleaning": 5,
+          "scrapped": 1,
+          "receivedAt": "2027-02-06T08:05:00Z"
+        }
+      },
+      {
+        "id": "RB",
+        "facts": {
+          "pool": "lot-42",
+          "borrowRef": null,
+          "yard": "yard-5",
+          "container": "cage-72",
+          "quantity": 19,
+          "accepted": 19,
+          "receivedAt": "2027-02-06T08:07:00Z"
+        }
+      },
+      {
+        "id": "RC",
+        "facts": {
+          "pool": "RF-301",
+          "borrowRef": "B-S08",
+          "yard": "yard-8",
+          "container": "cage-72",
+          "quantity": 1,
+          "accepted": 1,
+          "receivedAt": "2027-02-06T08:10:00Z"
+        }
+      },
+      {
+        "id": "RD",
+        "facts": {
+          "pool": "RF-301",
+          "borrowRef": "B-S08",
+          "yard": "yard-5",
+          "container": null,
+          "quantity": 1,
+          "accepted": 1,
+          "receivedAt": "2027-02-06T08:10:03Z"
+        }
+      },
+      {
+        "id": "RE",
+        "facts": {
+          "pool": "lot-42",
+          "borrowRef": "B-L18",
+          "yard": "yard-5",
+          "quantity": 8,
+          "accepted": 8,
+          "receivedAt": "2027-02-06T11:10:00Z",
+          "claimOf": "RB"
+        }
+      }
+    ]
+  }
+}
